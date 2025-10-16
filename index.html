@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Painel Interativo – Séries por Indicador</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  header { margin-bottom: 20px; }
+  .card { border: 1px solid #ddd; border-radius: 10px; padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .control { margin: 8px 0; }
+  #main-img { width: 100%; max-width: 1100px; border: 1px solid #eee; border-radius: 8px; }
+  #thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .thumb-card { cursor: pointer; }
+  .thumb-card img { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+  .pill { display:inline-block; padding:4px 10px; border:1px solid #ccc; border-radius:999px; margin:6px 2px 0 2px; font-size:12px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Painel Interativo – Séries por Indicador</h1>
+  <p>Selecione um indicador ou clique nas miniaturas para visualizar sua série histórica (mai/24 – jun/25).</p>
+</header>
+
+<section class="card">
+  <div class="control">
+    <label for="busca">Busca:</label>
+    <input id="busca" type="text" placeholder="Digite para filtrar indicadores..." oninput="filtrar()"/>
+    <label for="seletor" style="margin-left:10px;">Selecionar:</label>
+    <select id="seletor" onchange="trocar()">
+      <option value="Academia">Academia</option><option value="Boutique">Boutique</option><option value="Atendimento IN e OUT">Atendimento IN e OUT</option><option value="Atendimento Geral">Atendimento Geral</option><option value="Atendimento na Central do Hóspede">Atendimento na Central do Hóspede</option><option value="Atendimento na compra da sua hospedagem">Atendimento na compra da sua hospedagem</option><option value="Atendimento na Praia (cadeiras, guarda sóis)">Atendimento na Praia (cadeiras, guarda sóis)</option><option value="Atividades de aventuras e caminhadas ecológicas">Atividades de aventuras e caminhadas ecológicas</option><option value="Bares">Bares</option><option value="Café da Manhã">Café da Manhã</option><option value="Cortesia">Cortesia</option><option value="Confeitaria">Confeitaria</option><option value="Disponibilidade de produtos na Boutique">Disponibilidade de produtos na Boutique</option><option value="Espaço Gastronômico Sambaqui">Espaço Gastronômico Sambaqui</option><option value="Fazendinhas">Fazendinhas</option><option value="História e Cultura do Costão">História e Cultura do Costão</option><option value="Internet/Wi-Fi">Internet/Wi-Fi</option><option value="Jardins">Jardins</option><option value="Kaigan">Kaigan</option><option value="Lanchonetes">Lanchonetes</option><option value="Limpeza das áreas sociais">Limpeza das áreas sociais</option><option value="Limpeza do quarto e Serviço de arrumação">Limpeza do quarto e Serviço de arrumação</option><option value="Manutenção das áreas sociais">Manutenção das áreas sociais</option><option value="Manutenção dos equipamentos apto">Manutenção dos equipamentos apto</option><option value="Parque Aquático Infantil">Parque Aquático Infantil</option><option value="Programação diurna">Programação diurna</option><option value="Programação infantil">Programação infantil</option><option value="Programação noturna">Programação noturna</option><option value="Rancho do Pescador">Rancho do Pescador</option><option value="Respeito ao Meio Ambiente">Respeito ao Meio Ambiente</option><option value="Restaurante da Turma do Costao">Restaurante da Turma do Costao</option><option value="Restaurante N.Sra. Ondas">Restaurante N.Sra. Ondas</option><option value="Restaurante N.Sra. Vitória">Restaurante N.Sra. Vitória</option><option value="Restaurante Trattoria">Restaurante Trattoria</option><option value="Serviço de Praia (Bar da Praia)">Serviço de Praia (Bar da Praia)</option><option value="Serviço de Segurança">Serviço de Segurança</option><option value="Serviço de Transporte Interno">Serviço de Transporte Interno</option><option value="Vila Kids">Vila Kids</option>
+    </select>
+  </div>
+  <img id="main-img" src="imgs/Academia.png" alt="Série do Indicador" />
+  <h3 style="margin-top:18px;">Miniaturas</h3>
+  <div id="thumbs">
+    <div class="thumb-card" onclick="mostrar('Academia')"><img src="imgs/Academia.png" alt="Academia" /><div class="pill">Academia</div></div><div class="thumb-card" onclick="mostrar('Boutique')"><img src="imgs/Boutique.png" alt="Boutique" /><div class="pill">Boutique</div></div><div class="thumb-card" onclick="mostrar('Atendimento IN e OUT')"><img src="imgs/Atendimento IN e OUT.png" alt="Atendimento IN e OUT" /><div class="pill">Atendimento IN e OUT</div></div><div class="thumb-card" onclick="mostrar('Atendimento Geral')"><img src="imgs/Atendimento Geral.png" alt="Atendimento Geral" /><div class="pill">Atendimento Geral</div></div><div class="thumb-card" onclick="mostrar('Atendimento na Central do Hóspede')"><img src="imgs/Atendimento na Central do Hóspede.png" alt="Atendimento na Central do Hóspede" /><div class="pill">Atendimento na Central do Hóspede</div></div><div class="thumb-card" onclick="mostrar('Atendimento na compra da sua hospedagem')"><img src="imgs/Atendimento na compra da sua hospedagem.png" alt="Atendimento na compra da sua hospedagem" /><div class="pill">Atendimento na compra da sua hospedagem</div></div><div class="thumb-card" onclick="mostrar('Atendimento na Praia (cadeiras, guarda sóis)')"><img src="imgs/Atendimento na Praia (cadeiras, guarda sóis).png" alt="Atendimento na Praia (cadeiras, guarda sóis)" /><div class="pill">Atendimento na Praia (cadeiras, guarda sóis)</div></div><div class="thumb-card" onclick="mostrar('Atividades de aventuras e caminhadas ecológicas')"><img src="imgs/Atividades de aventuras e caminhadas ecológicas.png" alt="Atividades de aventuras e caminhadas ecológicas" /><div class="pill">Atividades de aventuras e caminhadas ecológicas</div></div><div class="thumb-card" onclick="mostrar('Bares')"><img src="imgs/Bares.png" alt="Bares" /><div class="pill">Bares</div></div><div class="thumb-card" onclick="mostrar('Café da Manhã')"><img src="imgs/Café da Manhã.png" alt="Café da Manhã" /><div class="pill">Café da Manhã</div></div><div class="thumb-card" onclick="mostrar('Cortesia')"><img src="imgs/Cortesia.png" alt="Cortesia" /><div class="pill">Cortesia</div></div><div class="thumb-card" onclick="mostrar('Confeitaria')"><img src="imgs/Confeitaria.png" alt="Confeitaria" /><div class="pill">Confeitaria</div></div><div class="thumb-card" onclick="mostrar('Disponibilidade de produtos na Boutique')"><img src="imgs/Disponibilidade de produtos na Boutique.png" alt="Disponibilidade de produtos na Boutique" /><div class="pill">Disponibilidade de produtos na Boutique</div></div><div class="thumb-card" onclick="mostrar('Espaço Gastronômico Sambaqui')"><img src="imgs/Espaço Gastronômico Sambaqui.png" alt="Espaço Gastronômico Sambaqui" /><div class="pill">Espaço Gastronômico Sambaqui</div></div><div class="thumb-card" onclick="mostrar('Fazendinhas')"><img src="imgs/Fazendinhas.png" alt="Fazendinhas" /><div class="pill">Fazendinhas</div></div><div class="thumb-card" onclick="mostrar('História e Cultura do Costão')"><img src="imgs/História e Cultura do Costão.png" alt="História e Cultura do Costão" /><div class="pill">História e Cultura do Costão</div></div><div class="thumb-card" onclick="mostrar('Internet/Wi-Fi')"><img src="imgs/Internet-Wi-Fi.png" alt="Internet/Wi-Fi" /><div class="pill">Internet/Wi-Fi</div></div><div class="thumb-card" onclick="mostrar('Jardins')"><img src="imgs/Jardins.png" alt="Jardins" /><div class="pill">Jardins</div></div><div class="thumb-card" onclick="mostrar('Kaigan')"><img src="imgs/Kaigan.png" alt="Kaigan" /><div class="pill">Kaigan</div></div><div class="thumb-card" onclick="mostrar('Lanchonetes')"><img src="imgs/Lanchonetes.png" alt="Lanchonetes" /><div class="pill">Lanchonetes</div></div><div class="thumb-card" onclick="mostrar('Limpeza das áreas sociais')"><img src="imgs/Limpeza das áreas sociais.png" alt="Limpeza das áreas sociais" /><div class="pill">Limpeza das áreas sociais</div></div><div class="thumb-card" onclick="mostrar('Limpeza do quarto e Serviço de arrumação')"><img src="imgs/Limpeza do quarto e Serviço de arrumação.png" alt="Limpeza do quarto e Serviço de arrumação" /><div class="pill">Limpeza do quarto e Serviço de arrumação</div></div><div class="thumb-card" onclick="mostrar('Manutenção das áreas sociais')"><img src="imgs/Manutenção das áreas sociais.png" alt="Manutenção das áreas sociais" /><div class="pill">Manutenção das áreas sociais</div></div><div class="thumb-card" onclick="mostrar('Manutenção dos equipamentos apto')"><img src="imgs/Manutenção dos equipamentos apto.png" alt="Manutenção dos equipamentos apto" /><div class="pill">Manutenção dos equipamentos apto</div></div><div class="thumb-card" onclick="mostrar('Parque Aquático Infantil')"><img src="imgs/Parque Aquático Infantil.png" alt="Parque Aquático Infantil" /><div class="pill">Parque Aquático Infantil</div></div><div class="thumb-card" onclick="mostrar('Programação diurna')"><img src="imgs/Programação diurna.png" alt="Programação diurna" /><div class="pill">Programação diurna</div></div><div class="thumb-card" onclick="mostrar('Programação infantil')"><img src="imgs/Programação infantil.png" alt="Programação infantil" /><div class="pill">Programação infantil</div></div><div class="thumb-card" onclick="mostrar('Programação noturna')"><img src="imgs/Programação noturna.png" alt="Programação noturna" /><div class="pill">Programação noturna</div></div><div class="thumb-card" onclick="mostrar('Rancho do Pescador')"><img src="imgs/Rancho do Pescador.png" alt="Rancho do Pescador" /><div class="pill">Rancho do Pescador</div></div><div class="thumb-card" onclick="mostrar('Respeito ao Meio Ambiente')"><img src="imgs/Respeito ao Meio Ambiente.png" alt="Respeito ao Meio Ambiente" /><div class="pill">Respeito ao Meio Ambiente</div></div><div class="thumb-card" onclick="mostrar('Restaurante da Turma do Costao')"><img src="imgs/Restaurante da Turma do Costao.png" alt="Restaurante da Turma do Costao" /><div class="pill">Restaurante da Turma do Costao</div></div><div class="thumb-card" onclick="mostrar('Restaurante N.Sra. Ondas')"><img src="imgs/Restaurante N.Sra. Ondas.png" alt="Restaurante N.Sra. Ondas" /><div class="pill">Restaurante N.Sra. Ondas</div></div><div class="thumb-card" onclick="mostrar('Restaurante N.Sra. Vitória')"><img src="imgs/Restaurante N.Sra. Vitória.png" alt="Restaurante N.Sra. Vitória" /><div class="pill">Restaurante N.Sra. Vitória</div></div><div class="thumb-card" onclick="mostrar('Restaurante Trattoria')"><img src="imgs/Restaurante Trattoria.png" alt="Restaurante Trattoria" /><div class="pill">Restaurante Trattoria</div></div><div class="thumb-card" onclick="mostrar('Serviço de Praia (Bar da Praia)')"><img src="imgs/Serviço de Praia (Bar da Praia).png" alt="Serviço de Praia (Bar da Praia)" /><div class="pill">Serviço de Praia (Bar da Praia)</div></div><div class="thumb-card" onclick="mostrar('Serviço de Segurança')"><img src="imgs/Serviço de Segurança.png" alt="Serviço de Segurança" /><div class="pill">Serviço de Segurança</div></div><div class="thumb-card" onclick="mostrar('Serviço de Transporte Interno')"><img src="imgs/Serviço de Transporte Interno.png" alt="Serviço de Transporte Interno" /><div class="pill">Serviço de Transporte Interno</div></div><div class="thumb-card" onclick="mostrar('Vila Kids')"><img src="imgs/Vila Kids.png" alt="Vila Kids" /><div class="pill">Vila Kids</div></div>
+  </div>
+</section>
+
+<script>
+function trocar() {
+  const sel = document.getElementById('seletor');
+  const nome = sel.value;
+  const src = 'imgs/' + nome.replaceAll('/', '-').replaceAll('?', '').replaceAll(':','-') + '.png';
+  document.getElementById('main-img').src = src;
+}
+function mostrar(nome) {
+  document.getElementById('seletor').value = nome;
+  trocar();
+  window.scrollTo({ top: document.getElementById('main-img').offsetTop - 20, behavior: 'smooth' });
+}
+function filtrar() {
+  const q = document.getElementById('busca').value.toLowerCase();
+  const thumbs = document.getElementById('thumbs').children;
+  for (let i=0; i<thumbs.length; i++) {
+    const pill = thumbs[i].querySelector('.pill');
+    const name = pill ? pill.innerText.toLowerCase() : '';
+    thumbs[i].style.display = name.includes(q) ? 'block' : 'none';
+  }
+}
+</script>
+</body>
+</html>
